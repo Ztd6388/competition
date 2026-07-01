@@ -1,0 +1,101 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-filesystem",
+        "C:\\Users\\王香玉\\Desktop\\competition"
+      ],
+      "env": {}
+    },
+    "sequential-thinking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-sequential-thinking"
+      ],
+      "env": {}
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-github"
+      ],
+      "env": {}
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-playwright"
+      ],
+      "env": {}
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-context7"
+      ],
+      "env": {}
+    },
+    "markitdown": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@anthropic-ai/mcp-server-markitdown"
+      ],
+      "env": {}
+    },
+    "pykernel": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "pykernel-mcp"
+      ],
+      "env": {}
+    },
+    "searxng": {
+      "type": "http",
+      "url": "https://searxng.local"
+    },
+    "math-modeling": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "math-modeling-mcp"
+      ],
+      "env": {}
+    },
+    "embedded-debugger": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "embedded-debugger-mcp"
+      ],
+      "env": {}
+    },
+    "desktop-automation": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "desktop-automation-mcp"
+      ],
+      "env": {}
+    },
+    "mcp-control": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "mcp-control"
+      ],
+      "env": {}
+    },
+    "obsidian": {
+      "type": "http",
+      "url": "http://127.0.0.1:27123/mcp/"
+    }
+  }
+}
