@@ -1,0 +1,256 @@
+{
+  "main": {
+    "id": "9ba8c3f27d2dbe82",
+    "type": "split",
+    "children": [
+      {
+        "id": "9f8b354d9bdd29db",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fa0ea7717adcd306",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "graph",
+              "state": {},
+              "pinned": true,
+              "icon": "lucide-git-fork",
+              "title": "关系图谱"
+            }
+          },
+          {
+            "id": "76dee5d52740bdee",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "数学建模/MATLAB/MATLAB 基础/运算符/集合运算符.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "集合运算符"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8d5f4c7a344d29df",
+    "type": "split",
+    "children": [
+      {
+        "id": "c26a29da5c84ec42",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fa7c7358a3ee912e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "byModifiedTimeReverse",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "380f0e0346fb7200",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "8d7e4ad05030698b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "b5bf4ec3c3d5f11f",
+    "type": "split",
+    "children": [
+      {
+        "id": "0bacc12d20ded5dd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ad880263026a1a1d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "STM32/模块资料/oled/OLED 显示屏（SSD1306）.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "OLED 显示屏（SSD1306） 的反向链接列表"
+            }
+          },
+          {
+            "id": "e73286ce99935688",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "数学建模/算法/分析回归类/一元线性回归.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "一元线性回归 的出链列表"
+            }
+          },
+          {
+            "id": "d13eeeb292b82f65",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "9161796e7d1233dd",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "a3c9b26eb8dbedc8",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "数学建模/算法/分析回归类/一元线性回归.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "一元线性回归 的大纲"
+            }
+          },
+          {
+            "id": "d8750e2392d0d817",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "pdf-plus:PDF++: Toggle auto-copy": false,
+      "pdf-plus:PDF++: Toggle auto-focus": false,
+      "pdf-plus:PDF++: Toggle auto-paste": false,
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false,
+      "markdown-importer:打开 Markdown 格式转换器": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false,
+      "templater-obsidian:Templater": false,
+      "obsidian-git:Open Git source control": false
+    }
+  },
+  "active": "fa7c7358a3ee912e",
+  "lastOpenFiles": [
+    "数学建模/MATLAB/模型参考库/模型参考库索引.md",
+    "数学建模/MATLAB/模型参考库/聚类分析.md",
+    "数学建模/MATLAB/模型参考库/灰色关联分析.md",
+    "数学建模/MATLAB/模型参考库/模型检验四件套.md",
+    "数学建模/MATLAB/模型参考库/蒙特卡洛模拟.md",
+    "数学建模/MATLAB/模型参考库/线性规划与整数规划.md",
+    "数学建模/MATLAB/模型参考库/ARIMA时间序列.md",
+    "数学建模/MATLAB/模型参考库/遗传算法.md",
+    "数学建模/MATLAB/模型参考库/粒子群算法.md",
+    "数学建模/MATLAB/模型参考库/决策树与随机森林.md",
+    "数学建模/MATLAB/模型参考库/主成分分析.md",
+    "数学建模/MATLAB/模型参考库/灰色预测GM11.md",
+    "数学建模/MATLAB/模型参考库/非线性回归.md",
+    "数学建模/MATLAB/模型参考库/线性回归.md",
+    "数学建模/MATLAB/模型参考库/层次分析法.md",
+    "数学建模/MATLAB/模型参考库/TOPSIS与熵权法.md",
+    "数学建模/MATLAB/模型参考库",
+    "数学建模/MATLAB/MATLAB 基础/运算符/逻辑运算符.md",
+    "数学建模/MATLAB/MATLAB 基础/运算符/关系运算符.md",
+    "数学建模/MATLAB/MATLAB 基础/运算符/算数运算符.md",
+    "数学建模/MATLAB/MATLAB 查表.md",
+    "数学建模/MATLAB/MATLAB 代码速查.md",
+    "数学建模/MATLAB/MATLAB 学习笔记.md",
+    "数学建模/MATLAB/MATLAB 建模代码库.md",
+    "数学建模/MATLAB/MATLAB 基础/模型参考库",
+    "数学建模/MATLAB/MATLAB 基础/运算符/集合运算符.md",
+    "数学建模/MATLAB/MATLAB 基础/命令/管理会话命令.md",
+    "数学建模/MATLAB/MATLAB 基础/运算符",
+    "数学建模/MATLAB/MATLAB 基础/程序控制",
+    "数学建模/MATLAB/MATLAB 基础/命令/向量和矩阵命令.md",
+    "STM32/基础学习资料/平台与硬件",
+    "STM32/基础学习资料/SPL库",
+    "STM32/基础学习资料/HAL库",
+    "STM32/基础学习资料/调试",
+    "STM32/下载与调试",
+    "STM32/模块资料/控制与计算/PWM_DAC",
+    "未命名.canvas"
+  ]
+}

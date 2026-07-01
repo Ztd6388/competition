@@ -1,0 +1,38 @@
+# 临时文件（Claude 生成，不入库）
+temp/
+
+# Obsidian 工作区配置（个人化，不入库）
+.obsidian/workspace*.json
+.obsidian/workspace-mobile.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# 编译产物（电子设计）
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+build/
+Debug/
+Release/
+
+# 压缩包（参考资料和归档）
+*.zip
+*.rar
+*.7z
+!archive/*.zip
