@@ -40,13 +40,13 @@
 
 ```bash
 # 单文件执行
-python scripts/run_matlab.py code/q1.m --vars R2,MAE,beta --mat temp/q1_result.mat
+py -3.10 scripts/run_matlab.py code/q1.m --vars R2,MAE,beta --mat temp/q1_result.mat
 
 # 连续执行 q1→q2→q3（keep-alive 复用会话，秒连）
-python scripts/run_matlab.py code/q1.m --keep-alive --export-md
-python scripts/run_matlab.py code/q2.m --keep-alive --export-md
-python scripts/run_matlab.py code/q3.m --keep-alive --export-md
-python scripts/run_matlab.py --stop    # 收工关闭会话
+py -3.10 scripts/run_matlab.py code/q1.m --keep-alive --export-md
+py -3.10 scripts/run_matlab.py code/q2.m --keep-alive --export-md
+py -3.10 scripts/run_matlab.py code/q3.m --keep-alive --export-md
+py -3.10 scripts/run_matlab.py --stop    # 收工关闭会话
 ```
 
 `run_matlab.py` 内部：keep-alive 会话（最高优先）→ 共享会话 → 新启动。执行后自动保存 `.mat`。`--export-md` 自动生成 `thinking/论文_数据.md`（论文直接引用数值，无需手抄）。Claude 用 `scipy.io.loadmat()` 读取精确数值。

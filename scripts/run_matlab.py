@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
 MATLAB Engine 通用执行器
+要求: Python 3.10-3.12（MATLAB Engine 不支持 3.13+）
 
 用法:
-    python scripts/run_matlab.py code/q1.m                           # 单文件执行
-    python scripts/run_matlab.py code/q1.m --vars R2,MAE,beta       # 提取变量
-    python scripts/run_matlab.py code/q1.m --mat temp/result.mat    # 保存 .mat
-    python scripts/run_matlab.py code/q1.m --keep-alive             # 复用会话
-    python scripts/run_matlab.py code/q1.m --export-md              # 生成论文数据表
-    python scripts/run_matlab.py --stop                             # 关闭会话
+    py -3.10 scripts/run_matlab.py code/q1.m                        # 单文件执行
+    py -3.10 scripts/run_matlab.py code/q1.m --vars R2,MAE,beta    # 提取变量
+    py -3.10 scripts/run_matlab.py code/q1.m --mat temp/result.mat # 保存 .mat
+    py -3.10 scripts/run_matlab.py code/q1.m --keep-alive          # 复用会话
+    py -3.10 scripts/run_matlab.py code/q1.m --export-md           # 生成论文数据表
+    py -3.10 scripts/run_matlab.py --stop                          # 关闭会话
 
 会话策略: keep-alive 会话 > 共享会话 > 新启动
 首次启动 ~35s，后续秒连。

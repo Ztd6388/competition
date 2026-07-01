@@ -31,14 +31,14 @@ if ($matlabPath) {
     }
 }
 
-# MATLAB Engine
-Write-Host "[Check] matlabengine ... " -NoNewline
-python -c "import matlab.engine" 2>&1
+# MATLAB Engine (requires Python 3.10-3.12)
+Write-Host "[Check] matlabengine (py -3.10) ... " -NoNewline
+py -3.10 -c "import matlab.engine" 2>&1
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "OK" -ForegroundColor Green
+    Write-Host "OK (Python 3.10)" -ForegroundColor Green
 } else {
     Write-Host "NOT INSTALLED" -ForegroundColor Yellow
-    Write-Host "        Install from MATLAB dir: pip install <MATLAB>\extern\engines\python" -ForegroundColor Gray
+    Write-Host "        Install: py -3.10 -m pip install <MATLAB>\extern\engines\python" -ForegroundColor Gray
 }
 
 # Keil5 MDK

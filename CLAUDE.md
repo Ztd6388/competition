@@ -45,7 +45,7 @@ competition/CLAUDE.md          ← L1 根：通用行为准则
 | playwright | 20+ | 浏览器自动化（爬数据/截图/表单提交） |
 | markitdown | 1 | 文件转 Markdown（PDF/Word/PPT/Excel/EPUB） |
 | obsidian | 16 | 笔记读写/搜索/标签/wikilink/日记（Local REST API 插件） |
-| MATLAB Engine | — | MATLAB R2025b Python API。`python scripts/run_matlab.py <file.m>` 自动启动+执行+读结果（首次 ~35s，后续秒连）|
+| MATLAB Engine | — | MATLAB R2025b Python API。`py -3.10 scripts/run_matlab.py <file.m>` 自动启动+执行+读结果（首次 ~35s，后续秒连）|
 
 ## Skills（11 个）
 | Skill | 用途 |
