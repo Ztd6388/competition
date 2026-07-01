@@ -1,104 +1,101 @@
-# 竞赛环境自检 (Windows)
-# 用法: pwsh scripts/env-check.ps1
+# Competition Environment Check (Windows)
+# Usage: powershell -ExecutionPolicy Bypass -File scripts/env-check.ps1
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  竞赛工作区环境检查" -ForegroundColor Cyan
+Write-Host "  Competition Workspace Environment Check" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
 $allOk = $true
 
-function Check-Tool {
-    param($Name, $CheckCmd, $OkMsg, $ErrMsg)
-    Write-Host "[检查] $Name ... " -NoNewline
-    $result = Invoke-Expression $CheckCmd 2>&1
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host "OK" -ForegroundColor Green
-        if ($OkMsg) { Write-Host "       $OkMsg" -ForegroundColor Gray }
-        return $true
-    } else {
-        Write-Host "未找到" -ForegroundColor Red
-        if ($ErrMsg) { Write-Host "       $ErrMsg" -ForegroundColor Yellow }
-        return $false
+# Python
+Write-Host "[Check] Python ... " -NoNewline
+$pyVer = python --version 2>&1
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "OK ($pyVer)" -ForegroundColor Green
+} else {
+    Write-Host "NOT FOUND" -ForegroundColor Red
+    $allOk = $false
+}
+
+# MATLAB
+Write-Host "[Check] MATLAB ... " -NoNewline
+$matlabPath = Get-Command matlab -ErrorAction SilentlyContinue
+if ($matlabPath) {
+    Write-Host "OK ($($matlabPath.Source))" -ForegroundColor Green
+} else {
+    Write-Host "NOT FOUND" -ForegroundColor Yellow
+    Write-Host "        MATLAB not in PATH, checking D:\Program Files\MATLAB..." -ForegroundColor Gray
+    if (Test-Path "D:\Program Files\MATLAB\R2025b\bin\matlab.exe") {
+        Write-Host "        Found at D:\Program Files\MATLAB\R2025b" -ForegroundColor Green
     }
 }
 
-# === Python ===
-$pyOk = Check-Tool "Python" `
-    "python --version 2>&1" `
-    "Python 已安装" `
-    "请安装 Python 3.10+"
-
-# === MATLAB ===
-$matlabOk = Check-Tool "MATLAB" `
-    "matlab -batch version 2>&1" `
-    "MATLAB 已安装" `
-    "请确认 MATLAB 已添加到 PATH"
-
-# === MATLAB Engine Python API ===
-Write-Host "[检查] matlabengine ... " -NoNewline
-$meResult = python -c "import matlab.engine" 2>&1
+# MATLAB Engine
+Write-Host "[Check] matlabengine ... " -NoNewline
+python -c "import matlab.engine" 2>&1
 if ($LASTEXITCODE -eq 0) {
     Write-Host "OK" -ForegroundColor Green
 } else {
-    Write-Host "未安装" -ForegroundColor Red
-    Write-Host "       运行: pip install matlabengine" -ForegroundColor Yellow
-    $allOk = $false
+    Write-Host "NOT INSTALLED" -ForegroundColor Yellow
+    Write-Host "        Install from MATLAB dir: pip install <MATLAB>\extern\engines\python" -ForegroundColor Gray
 }
 
-# === Keil5 MDK ===
-Write-Host "[检查] Keil5 MDK (D:\keil5MDK) ... " -NoNewline
+# Keil5 MDK
+Write-Host "[Check] Keil5 MDK (D:\keil5MDK) ... " -NoNewline
 if (Test-Path "D:\keil5MDK\UV4\UV4.exe") {
     Write-Host "OK" -ForegroundColor Green
 } elseif (Test-Path "D:\keil5MDK") {
-    Write-Host "目录存在但未找到 UV4.exe" -ForegroundColor Yellow
-    Write-Host "       请确认 Keil5 安装路径" -ForegroundColor Yellow
+    Write-Host "DIR EXISTS (UV4.exe not found)" -ForegroundColor Yellow
 } else {
-    Write-Host "未找到" -ForegroundColor Red
-    Write-Host "       预期路径: D:\keil5MDK" -ForegroundColor Yellow
+    Write-Host "NOT FOUND" -ForegroundColor Red
     $allOk = $false
 }
 
-# === STM32CubeIDE ===
-Write-Host "[检查] STM32CubeIDE ... " -NoNewline
-$cubeIde = Get-Command stm32cubeide -ErrorAction SilentlyContinue
-if (-not $cubeIde) {
-    $cubeIde = Get-ChildItem "C:\ST\STM32CubeIDE*" -ErrorAction SilentlyContinue | Select-Object -First 1
-}
+# STM32CubeIDE
+Write-Host "[Check] STM32CubeIDE ... " -NoNewline
+$cubeIde = Get-ChildItem "C:\ST\STM32CubeIDE*" -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($cubeIde) {
     Write-Host "OK" -ForegroundColor Green
 } else {
-    Write-Host "未找到" -ForegroundColor Yellow
-    Write-Host "       如仅用于HAL学习，可忽略" -ForegroundColor Gray
+    Write-Host "NOT FOUND (optional, for HAL learning)" -ForegroundColor Gray
 }
 
-# === Node.js (for MCP) ===
-$nodeOk = Check-Tool "Node.js" `
-    "node --version 2>&1" `
-    "Node.js 已安装" `
-    "请安装 Node.js (用于 npx MCP)"
+# Node.js
+Write-Host "[Check] Node.js ... " -NoNewline
+$nodeVer = node --version 2>&1
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "OK ($nodeVer)" -ForegroundColor Green
+} else {
+    Write-Host "NOT FOUND" -ForegroundColor Red
+    $allOk = $false
+}
 
-# === Git ===
-$gitOk = Check-Tool "Git" `
-    "git --version 2>&1" `
-    "Git 已安装" `
-    "请安装 Git"
+# Git
+Write-Host "[Check] Git ... " -NoNewline
+$gitVer = git --version 2>&1
+if ($LASTEXITCODE -eq 0) {
+    Write-Host "OK ($gitVer)" -ForegroundColor Green
+} else {
+    Write-Host "NOT FOUND" -ForegroundColor Red
+    $allOk = $false
+}
 
-# === Obsidian ===
-Write-Host "[检查] Obsidian Local REST API ... " -NoNewline
+# Obsidian Local REST API
+Write-Host "[Check] Obsidian REST API (port 27123) ... " -NoNewline
 try {
     $response = Invoke-WebRequest -Uri "http://127.0.0.1:27123" -TimeoutSec 3 -ErrorAction Stop
-    Write-Host "OK (端口 27123)" -ForegroundColor Green
+    Write-Host "OK" -ForegroundColor Green
 } catch {
-    Write-Host "未运行" -ForegroundColor Yellow
-    Write-Host "       请启动 Obsidian 并确保 Local REST API 插件已启用" -ForegroundColor Yellow
+    Write-Host "NOT RUNNING" -ForegroundColor Yellow
+    Write-Host "        Start Obsidian and enable Local REST API plugin" -ForegroundColor Gray
 }
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
 if ($allOk) {
-    Write-Host "  核心环境就绪" -ForegroundColor Green
+    Write-Host "  Core environment ready" -ForegroundColor Green
 } else {
-    Write-Host "  部分工具缺失，请根据上述提示安装" -ForegroundColor Yellow
+    Write-Host "  Some tools missing, see above" -ForegroundColor Yellow
 }
 Write-Host "========================================" -ForegroundColor Cyan
