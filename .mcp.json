@@ -4,7 +4,8 @@
       "type": "stdio",
       "command": "npx",
       "args": [
-        "@anthropic-ai/mcp-server-filesystem",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
         "C:\\Users\\王香玉\\Desktop\\competition"
       ],
       "env": {}
@@ -13,7 +14,8 @@
       "type": "stdio",
       "command": "npx",
       "args": [
-        "@anthropic-ai/mcp-server-sequential-thinking"
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
       ],
       "env": {}
     },
@@ -21,15 +23,19 @@
       "type": "stdio",
       "command": "npx",
       "args": [
-        "@anthropic-ai/mcp-server-github"
+        "-y",
+        "@modelcontextprotocol/server-github"
       ],
-      "env": {}
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      }
     },
     "playwright": {
       "type": "stdio",
       "command": "npx",
       "args": [
-        "@anthropic-ai/mcp-server-playwright"
+        "-y",
+        "@playwright/mcp"
       ],
       "env": {}
     },
@@ -37,65 +43,23 @@
       "type": "stdio",
       "command": "npx",
       "args": [
-        "@anthropic-ai/mcp-server-context7"
-      ],
-      "env": {}
-    },
-    "markitdown": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "@anthropic-ai/mcp-server-markitdown"
-      ],
-      "env": {}
-    },
-    "pykernel": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "pykernel-mcp"
-      ],
-      "env": {}
-    },
-    "searxng": {
-      "type": "http",
-      "url": "https://searxng.local"
-    },
-    "math-modeling": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "math-modeling-mcp"
-      ],
-      "env": {}
-    },
-    "embedded-debugger": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "embedded-debugger-mcp"
-      ],
-      "env": {}
-    },
-    "desktop-automation": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "desktop-automation-mcp"
-      ],
-      "env": {}
-    },
-    "mcp-control": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "mcp-control"
+        "-y",
+        "@upstash/context7-mcp"
       ],
       "env": {}
     },
     "obsidian": {
       "type": "http",
       "url": "http://127.0.0.1:27123/mcp/"
+    },
+    "markitdown": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "markitdown-mcp-npx"
+      ],
+      "env": {}
     }
   }
 }
